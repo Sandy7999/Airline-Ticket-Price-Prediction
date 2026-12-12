@@ -68,8 +68,9 @@ if st.button("Predict Ticket Price"):
     st.subheader("Booking Time Comparison")
     st.dataframe(comparison, use_container_width=True)
 
+    
     # Find cheapest booking window
-     lowest_price = min(predicted_prices)
+    lowest_price = min(predicted_prices)
 
     best_days = [
         booking_days[i]
