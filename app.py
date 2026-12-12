@@ -44,7 +44,43 @@ if st.button("Predict Ticket Price"):
 
     input_data = pd.DataFrame([flight], columns=features)
 
+    # Predict selected flight price
     prediction = model.predict(input_data)[0]
 
     st.success("Predicted Ticket Price")
     st.subheader("₹ " + str(round(prediction, 2)))
+
+    # Compare different booking days
+    booking_days = [5, 10, 15, 20, 30, 45, 60]
+    predicted_prices = []
+
+    for day in booking_days:
+        input_data['days_left'] = day
+        price = model.predict(input_data)[0]
+        predicted_prices.append(round(price, 2))
+
+    # Create comparison table
+    comparison = pd.DataFrame({
+        'Days Before Departure': booking_days,
+        'Predicted Price (₹)': predicted_prices
+    })
+
+    st.subheader("Booking Time Comparison")
+    st.dataframe(comparison, use_container_width=True)
+
+    # Find cheapest booking window
+    best_index = predicted_prices.index(min(predicted_prices))
+    best_day = booking_days[best_index]
+    lowest_price = predicted_prices[best_index]
+
+    st.subheader("Best Time to Book")
+    st.success(
+        f"Book around {best_day} days before departure "
+        f"for the lowest estimated fare of ₹{lowest_price}"
+    )
+
+    # Display price graph
+    st.subheader("Flight Price vs Booking Days")
+    chart_data = comparison.set_index('Days Before Departure')
+    st.line_chart(chart_data)
+
