@@ -69,14 +69,19 @@ if st.button("Predict Ticket Price"):
     st.dataframe(comparison, use_container_width=True)
 
     # Find cheapest booking window
-    best_index = predicted_prices.index(min(predicted_prices))
-    best_day = booking_days[best_index]
-    lowest_price = predicted_prices[best_index]
+     lowest_price = min(predicted_prices)
+
+    best_days = [
+        booking_days[i]
+        for i in range(len(booking_days))
+        if predicted_prices[i] == lowest_price
+    ]
 
     st.subheader("Best Time to Book")
+
     st.success(
-        f"Book around {best_day} days before departure "
-        f"for the lowest estimated fare of ₹{lowest_price}"
+        f"Lowest estimated fare: ₹{lowest_price}\n\n"
+        f"Best booking windows: {', '.join(map(str, best_days))} days before departure"
     )
 
     # Display price graph
